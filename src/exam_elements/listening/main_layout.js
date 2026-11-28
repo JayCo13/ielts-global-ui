@@ -33,6 +33,7 @@ const AudioControl = ({ examId, currentPart, colorTheme, isReviewMode }) => {
   const [showSpeedControl, setShowSpeedControl] = useState(false);
   const audioRef = useRef(null);
   const audioUrlRef = useRef(null);
+  const cancelAudioFetchRef = useRef(null);
 
   // Create unique key for this audio control instance
   const audioControlKey = `audio-${examId}-${currentPart}`;
@@ -46,6 +47,7 @@ const AudioControl = ({ examId, currentPart, colorTheme, isReviewMode }) => {
     setError(null);
     setIsLoading(false);
 
+    if (cancelAudioFetchRef.current) cancelAudioFetchRef.current();
     if (examId && currentPart) {
       const token = localStorage.getItem('token');
       const audioUrl = `${API_BASE}/student/exam/${examId}/audio-part/${currentPart}`;
@@ -56,6 +58,8 @@ const AudioControl = ({ examId, currentPart, colorTheme, isReviewMode }) => {
         audioRef.current.currentTime = 0;
 
         // Create a new request with authorization headers
+        let stale = false;
+        cancelAudioFetchRef.current = () => { stale = true; };
         fetch(audioUrl, {
           headers: {
             'Authorization': `Bearer ${token}`
@@ -77,6 +81,7 @@ const AudioControl = ({ examId, currentPart, colorTheme, isReviewMode }) => {
             throw new Error('Failed to fetch audio');
           })
           .then(blob => {
+            if (stale) return; // a newer part was requested meanwhile
             // Clean up previous object URL
             if (audioUrlRef.current) {
               URL.revokeObjectURL(audioUrlRef.current);
@@ -483,6 +488,7 @@ const MainLayout = () => {
   const [isStartLoading, setIsStartLoading] = useState(false);
   const [isPlayLoading, setIsPlayLoading] = useState(false);
   const [audioUrl, setAudioUrl] = useState(null);
+  const audioReqIdRef = useRef(0);
   const [completedQuestions, setCompletedQuestions] = useState({}); // Track completed questions
   const audioRef = useRef(null);
   const navigate = useNavigate();
@@ -1018,6 +1024,10 @@ const MainLayout = () => {
   }, [examId, isForecastSession, currentPart]);
 
   useEffect(() => {
+    // Forecast sessions start on part 1 and switch to the chosen part a render later,
+    // so two part lookups race. Only the newest lookup may set the audio — otherwise a
+    // slow part-1 response lands last and the student hears the wrong recording.
+    const reqId = ++audioReqIdRef.current;
     const resolveAudioUrl = async () => {
       if (isForecastSession && currentPart) {
         // Forecast: need to resolve R2 URL from backend
@@ -1030,9 +1040,11 @@ const MainLayout = () => {
           const contentType = response.headers.get('content-type') || '';
           if (contentType.includes('application/json')) {
             const data = await response.json();
+            if (reqId !== audioReqIdRef.current) return;
             setAudioUrl(data.audio_url);
           } else {
             const blob = await response.blob();
+            if (reqId !== audioReqIdRef.current) return;
             setAudioUrl(URL.createObjectURL(blob));
           }
         } catch (error) {
