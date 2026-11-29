@@ -318,19 +318,15 @@ function PrimaryWarning({ info, onSwitch, onSubmitAnyway, onCancel }) {
 // this month. A link can only ever be submitted once; amounts are not shown to creators.
 const VIDEO_DUP = 'This video has already been submitted.';
 function VideoBonus({ links, onChange, minViews, dups, onCheck, max = 30, left = 30 }) {
-  const count = links.length;
-  const setCount = (raw) => {
-    const n = Math.max(0, Math.min(left, Math.floor(Number(String(raw).replace(/[^\d]/g, '')) || 0)));
-    onChange(n >= count ? [...links, ...Array(n - count).fill('')] : links.slice(0, n));
-  };
+  const count = links.length;   // display-only: changed via "Add Video" / remove buttons
   return (
     <div className="rounded-xl border border-gray-100 bg-gray-50/70 p-4">
       <h5 className="font-semibold text-gray-800">Individual Video Bonus <span className="font-normal text-gray-500">{`(Maximum ${max} videos)`}</span></h5>
       {left < max && <p className="mt-1 text-xs text-gray-500">{left === 1 ? 'You can add 1 more video this month.' : `You can add ${left} more videos this month.`}</p>}
       <label className="mt-2 block text-sm text-gray-500">Number of videos reaching {num(minViews)} views this month:</label>
       <div className="mt-1 flex items-center gap-2">
-        <input inputMode="numeric" aria-label="Number of videos" className={`${input} w-20 text-center text-lg font-semibold tabular-nums`}
-          value={count} onChange={(e) => setCount(e.target.value)} />
+        <input readOnly tabIndex={-1} aria-label="Number of videos" className={`${input} w-20 text-center text-lg font-semibold tabular-nums bg-gray-100 text-gray-700 cursor-default focus:ring-0`}
+          value={count} />
         <span className="text-lg font-semibold text-gray-700">{count === 1 ? 'video' : 'videos'}</span>
       </div>
       <h6 className="mt-4 mb-2 font-semibold text-gray-700">Add Video Links</h6>
@@ -424,6 +420,7 @@ function SubmitViews({ channels, rates, openRecon, nextSubmitAt, minDays, videoM
   const [warn, setWarn] = useState(null);
   const [locked, setLocked] = useState(false);
   const [err, setErr] = useState('');
+  const [reqErr, setReqErr] = useState(false);   // "Current total views" left empty on submit
   const [busy, setBusy] = useState(false);
   const [preview, setPreview] = useState(null);
 
@@ -515,7 +512,7 @@ function SubmitViews({ channels, rates, openRecon, nextSubmitAt, minDays, videoM
   const submit = () => {
     setErr('');
     if (nextSubmitAt) { setLocked(true); return; }
-    if (!filled.length && !videoLinks.length) { setErr('Enter the current total views of at least one channel.'); return; }
+    if (!filled.length) { setReqErr(true); setErr('Enter the current total views of at least one channel.'); return; }
     if (videos.some((u) => u.trim() && dups.includes(u))) { setErr(VIDEO_DUP); return; }
     if (bad) { setErr(`Total views for “${bad.c.channel_name}” can't be lower than the last approved total (${num(bad.c.approved_total_views)}).`); return; }
     if (approved.length > 1 && filled.length) {
@@ -552,7 +549,7 @@ function SubmitViews({ channels, rates, openRecon, nextSubmitAt, minDays, videoM
               {approved.length > 1 && <th className="text-left py-2 pr-2">Primary</th>}
               <th className="text-left">Channel</th>
               <th className="text-right">Last approved total</th>
-              <th className="text-right">Current total views</th>
+              <th className="text-right">Current total views <span className="text-red-500">*</span></th>
               <th className="text-left pl-3">As of</th>
             </tr>
           </thead>
@@ -573,8 +570,8 @@ function SubmitViews({ channels, rates, openRecon, nextSubmitAt, minDays, videoM
                 </td>
                 <td className="text-right tabular-nums text-gray-500 align-top pt-4">{num(l.c.approved_total_views)}</td>
                 <td className="text-right py-1.5 align-top">
-                  <input inputMode="numeric" className={`${input} w-32 text-right tabular-nums`} placeholder={num(l.c.approved_total_views)}
-                    value={vals[l.c.id] ?? ''} onChange={(e) => setVals({ ...vals, [l.c.id]: e.target.value.replace(/[^\d]/g, '') })} />
+                  <input inputMode="numeric" required aria-required="true" className={`${input} w-32 text-right tabular-nums ${reqErr && l.total == null ? 'border-red-300 focus:ring-red-200' : ''}`} placeholder={num(l.c.approved_total_views)}
+                    value={vals[l.c.id] ?? ''} onChange={(e) => { setReqErr(false); setVals({ ...vals, [l.c.id]: e.target.value.replace(/[^\d]/g, '') }); }} />
                   <div className="mt-1 flex justify-end"><ProofPicker urls={proofs[l.c.id] || []} onChange={(u) => setProofs({ ...proofs, [l.c.id]: u })} /></div>
                 </td>
                 <td className="pl-3 py-1.5 align-top"><input type="date" max={today()} className={`${input} w-36`} value={dates[l.c.id] || today()} onChange={(e) => setDates({ ...dates, [l.c.id]: e.target.value })} /></td>
