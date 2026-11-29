@@ -6,7 +6,7 @@
 //   * ModeChooser — modal hai lựa chọn Serious Practice / Live Action, hiện khi học viên
 //     bấm luyện một câu hoặc cả chủ đề dự đoán.
 import React, { useState } from 'react';
-import { X, GraduationCap, Mic2, Loader2 } from 'lucide-react';
+import { X, GraduationCap, Mic2, Loader2, Lock, Crown } from 'lucide-react';
 import { LANGUAGES, getLanguage } from '../../i18n';
 
 const LIVE_PREF = 'speaking_live_lang';
@@ -42,11 +42,11 @@ export const FeedbackLanguageSelect = ({ value, onChange }) => (
     </label>
 );
 
-const Option = ({ active, icon, title, hint, onClick }) => (
-    <button type="button" onClick={onClick}
+const Option = ({ active, icon, title, hint, onClick, disabled }) => (
+    <button type="button" onClick={onClick} disabled={disabled}
             className={`w-full text-left rounded-xl border-2 px-4 py-3.5 transition-colors flex gap-3 ${
                 active ? 'border-[#eb7e37] bg-[#eb7e37]/10 ring-1 ring-[#eb7e37]/30'
-                       : 'border-gray-200 hover:border-[#eb7e37]/50'}`}>
+                       : 'border-gray-200 hover:border-[#eb7e37]/50'} ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}>
         <span className={`shrink-0 mt-0.5 ${active ? 'text-[#c25f1c]' : 'text-[#0096b1]'}`}>{icon}</span>
         <span className="min-w-0">
             <span className={`block text-[16px] font-bold ${active ? 'text-[#c25f1c]' : 'text-[#2b5356]'}`}>{title}</span>
@@ -59,7 +59,20 @@ export const SERIOUS_HINT = 'Practise as usual and get your full score after you
 export const LIVE_HINT = 'The examiner roasts your 1–2 biggest mistakes out loud after every answer, then shows you the fix.';
 
 /** onPick({ live: bool, lang }) */
-export const ModeChooser = ({ onClose, onPick, starting }) => {
+// Live Action access (file "speaking" 29/11) — the server enforces it (app/utils/live_access.py);
+// this only locks it up front instead of failing mid-test:
+//   vip    → always available
+//   trial  'available' → drilling ONE question, the account's single free trial is unused
+//          'used'      → drilling one question, trial already used → locked
+//          null        → whole topic / mock test → VIP only, no trial
+const LOCK_HINT = {
+    used: 'You have used your one free trial. Upgrade to Speaking VIP to keep using it.',
+    vip: 'Speaking VIP accounts only.',
+};
+
+export const ModeChooser = ({ onClose, onPick, starting, vip = false, trial = null, onNeedVip }) => {
+    const canLive = vip || trial === 'available';
+    const lock = canLive ? null : (trial === 'used' ? 'used' : 'vip');
     const [live, setLive] = useState(false);
     const [lang, setLang] = useState(defaultFeedbackLang);
     return (
@@ -75,16 +88,26 @@ export const ModeChooser = ({ onClose, onPick, starting }) => {
                 <div className="p-5 space-y-3">
                     <Option active={!live} onClick={() => setLive(false)}
                             icon={<GraduationCap size={22} />} title="Serious Practice" hint={SERIOUS_HINT} />
-                    <Option active={live} onClick={() => setLive(true)}
-                            icon={<Mic2 size={22} />} title="Live Action with an Examiner" hint={LIVE_HINT} />
-                    {live && (
+                    <Option active={live} onClick={() => setLive(true)} disabled={!canLive}
+                            icon={canLive ? <Mic2 size={22} /> : <Lock size={22} className="text-[#eb7e37]" />}
+                            title={!vip && canLive ? 'Live Action with an Examiner · free trial' : 'Live Action with an Examiner'}
+                            hint={lock ? LOCK_HINT[lock]
+                                : !vip ? `${LIVE_HINT} Free accounts can try it once.` : LIVE_HINT} />
+                    {lock && onNeedVip && (
+                        <button type="button" onClick={onNeedVip}
+                                className="w-full py-2.5 rounded-xl border-2 border-[#eb7e37] text-[#c25f1c] font-semibold
+                                           hover:bg-[#eb7e37]/5 flex items-center justify-center gap-2">
+                            <Crown size={16} /> Upgrade to Speaking VIP
+                        </button>
+                    )}
+                    {live && canLive && (
                         <div className="pt-1">
                             <FeedbackLanguageSelect value={lang} onChange={setLang} />
                         </div>
                     )}
                 </div>
                 <footer className="p-5 border-t border-gray-100">
-                    <button type="button" disabled={starting} onClick={() => onPick({ live, lang })}
+                    <button type="button" disabled={starting} onClick={() => onPick({ live: live && canLive, lang })}
                             className="w-full py-3 rounded-xl bg-[#0096b1] text-white font-semibold
                                        hover:bg-[#007a90] disabled:opacity-50 flex items-center justify-center gap-2">
                         {starting && <Loader2 className="animate-spin" size={18} />}

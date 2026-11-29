@@ -183,7 +183,7 @@ const SpeakingSetup = () => {
                 forecast_month: useForecast ? forecastMonth : null,
                 priority,
             });
-            const live = mode === 'practice' && liveOn ? liveLang : null;
+            const live = mode === 'practice' && liveOn && info?.is_vip ? liveLang : null;   // Live Action: VIP only (2026-11-29)
             if (live) rememberLive(data.attempt_id, live);
             navigate('/speaking_test', { state: { attemptId: data.attempt_id, plan: data.plan, live } });
         } catch (e) {
@@ -301,12 +301,19 @@ const SpeakingSetup = () => {
                     {mode === 'practice' && (
                         <div className="mt-4 pt-4 border-t border-gray-100">
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                {PRACTICE_STYLES.map((p) => (
-                                    <Choice key={String(p.value)} active={liveOn === p.value} label={p.label}
-                                        hint={p.hint} onClick={() => setLiveOn(p.value)} />
-                                ))}
+                                {PRACTICE_STYLES.map((p) => {
+                                    // Live Action is VIP-only (2026-11-29): lock it here instead of a 403 mid-test.
+                                    const locked = p.value === true && !info.is_vip;
+                                    return (
+                                        <Choice key={String(p.value)} active={liveOn === p.value} label={p.label}
+                                            hint={locked ? 'VIP accounts only' : p.hint}
+                                            disabled={locked}
+                                            badge={locked ? <Lock size={15} className="text-[#eb7e37]" /> : undefined}
+                                            onClick={() => setLiveOn(p.value)} />
+                                    );
+                                })}
                             </div>
-                            {liveOn && (
+                            {liveOn && info.is_vip && (
                                 <div className="mt-4">
                                     <FeedbackLanguageSelect value={liveLang} onChange={setLiveLang} />
                                 </div>

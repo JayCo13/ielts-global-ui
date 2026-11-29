@@ -287,6 +287,7 @@ const SpeakingForecast = () => {
     const [voices, setVoices] = useState([]);         // chọn giọng ngay ở đây, không phải
     const [voice, setVoice] = useState('');           // quay về màn thi thử mới đổi được
     const [months, setMonths] = useState([]);         // tháng thi có đề Forecast
+    const [liveInfo, setLiveInfo] = useState(null);   // { vip, trialUsed } — Live Action access
     const [month, setMonth] = useState('');
     const previewRef = useRef(null);                  // nghe thử giọng ngay tại chỗ
 
@@ -307,6 +308,9 @@ const SpeakingForecast = () => {
             .then((d) => {
                 setVoices(d.voices || []); setVoice(d.default_voice || '');
                 setMonths(d.forecast_months || []);
+                if (typeof d.live_vip === 'boolean') {
+                    setLiveInfo({ vip: d.live_vip, trialUsed: !!d.live_trial_used });
+                }
             })
             .catch(() => {});
     }, []);
@@ -586,7 +590,11 @@ const SpeakingForecast = () => {
 
             {pendingStart && (
                 <ModeChooser starting={starting} onClose={() => setPendingStart(null)}
-                             onPick={reallyStart} />
+                             onPick={reallyStart}
+                             vip={liveInfo ? liveInfo.vip : !!data?.is_vip}
+                             trial={pendingStart.questionId && liveInfo && !liveInfo.vip
+                                 ? (liveInfo.trialUsed ? 'used' : 'available') : null}
+                             onNeedVip={() => navigate('/vip-packages')} />
             )}
             {open != null && (
                 <TopicDetail topicId={open} section={tab} starting={starting}
