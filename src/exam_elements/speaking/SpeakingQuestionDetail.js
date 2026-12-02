@@ -984,6 +984,7 @@ const SpeakingQuestionDetail = () => {
                                             <ComposeSample
                                                 questionId={questionId}
                                                 seedText={(data.sample && data.sample.text) || ''}
+                                                savedText={(data.sample && data.sample.from_ai && data.sample.text) || ''}
                                                 locked={data.compose_locked}
                                                 onSaved={(t) => { setShadowText(t); load(); }}
                                             />

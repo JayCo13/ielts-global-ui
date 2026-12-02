@@ -105,15 +105,16 @@ const FloatingNotification = ({ notifications = [], onClose }) => {
             damping: 25,
             mass: 0.5
           }}
-          className="fixed top-40 right-3 z-[1000] pointer-events-auto w-full max-w-[90vw] sm:max-w-md px-4"
+          className="fixed top-28 right-3 z-[1000] pointer-events-auto w-full max-w-[94vw] sm:max-w-xl lg:max-w-2xl px-4"
         >
-          <div className="bg-white rounded-xl shadow-lg border-2 border-blue-200 min-w-[300px] max-w-md overflow-hidden">
+          {/* Feedback 02/12: card made larger — at max-w-md the announcement image was unreadable. */}
+          <div className="bg-white rounded-xl shadow-lg border-2 border-blue-200 min-w-[300px] w-full overflow-hidden">
 
             {/* Header: date, position in the list, close button */}
             <div className="flex items-center justify-between gap-2 px-4 py-2.5 bg-blue-50 border-b border-blue-100">
               <div className="flex items-center gap-1.5 text-xs font-semibold text-gray-600 min-w-0">
                 <Bell className="shrink-0" size={14} strokeWidth={3} />
-                <span className="truncate">Notification: {items[active]?.date}</span>
+                <span className="truncate text-sm">Notification: {items[active]?.date}</span>
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 {many && (
@@ -206,7 +207,7 @@ const NotificationItem = ({ notification, showImage = true }) => {
     <div className="flex flex-col">
       {/* Announcements are authored with real line breaks; keep them, left-aligned,
           and scroll long text inside the card instead of growing past the screen. */}
-      <p className={`font-medium whitespace-pre-line break-words text-left leading-relaxed max-h-[40vh] overflow-y-auto
+      <p className={`font-medium text-base sm:text-lg whitespace-pre-line break-words text-left leading-relaxed max-h-[50vh] overflow-y-auto
         ${type === 'update' ? 'text-green-700' : ''}
         ${type === 'announcement' ? 'text-blue-700' : ''}
         ${type === 'maintenance' ? 'text-orange-700' : ''}
@@ -221,7 +222,7 @@ const NotificationItem = ({ notification, showImage = true }) => {
             alt="Notification image"
             loading="lazy"
             decoding="async"
-            className="rounded-lg w-full max-w-[600px] max-h-[50vh] object-contain mx-auto transition-transform duration-300 hover:scale-105"
+            className="rounded-lg w-full max-h-[65vh] object-contain mx-auto transition-transform duration-300 hover:scale-105"
           />
           <div className="absolute inset-0 flex flex-col items-center justify-center rounded-lg">
             <ZoomIn className="text-white absolute top-2 right-2 bg-black bg-opacity-40 p-1 rounded-full" size={24} strokeWidth={3}/>

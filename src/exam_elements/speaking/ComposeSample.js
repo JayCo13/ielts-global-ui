@@ -6,7 +6,7 @@
 // khác hoặc lỡ tải lại trang thì chữ vẫn còn. Chỉ khi bấm "Lưu làm bài mẫu" nó mới lên máy
 // chủ — đó cũng là bản được dùng khi luyện nói.
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Check, Loader2, Lock, PenLine, Save, Sparkles, SpellCheck, Undo2 } from 'lucide-react';
+import { Check, ChevronDown, FileText, Loader2, Lock, PenLine, Save, Sparkles, SpellCheck, Undo2 } from 'lucide-react';
 
 import { composeFix, composeImprove, chooseAiSample } from './speakingApi';
 
@@ -17,7 +17,7 @@ const loadDraft = (questionId) => {
     try { return localStorage.getItem(draftKey(questionId)) || ''; } catch (e) { return ''; }
 };
 
-export default function ComposeSample({ questionId, seedText, locked, onSaved }) {
+export default function ComposeSample({ questionId, seedText, savedText, locked, onSaved }) {
     const boxRef = useRef(null);
     const [text, setText] = useState('');
     // Vùng bôi đen, tính bằng chỉ số ký tự. Đọc lúc bấm nút thì đã muộn: bấm vào nút là ô
@@ -29,12 +29,20 @@ export default function ComposeSample({ questionId, seedText, locked, onSaved })
     const [result, setResult] = useState(null);   // { kind, changes/fixes, note }
     const [undoText, setUndoText] = useState(null);
     const [saved, setSaved] = useState(false);
+    // A question with a saved draft gets a "Saved draft" button to look at it again.
+    const [savedCopy, setSavedCopy] = useState('');
+    const [showSaved, setShowSaved] = useState(false);
 
     useEffect(() => {
         setText(loadDraft(questionId) || seedText || '');
         setSel({ start: null, end: null });
         setResult(null); setUndoText(null); setSaved(false); setError('');
     }, [questionId, seedText]);
+
+    useEffect(() => {
+        setSavedCopy((savedText || '').trim());
+        setShowSaved(false);
+    }, [questionId, savedText]);
 
     useEffect(() => {
         if (!questionId) return;
@@ -74,6 +82,7 @@ export default function ComposeSample({ questionId, seedText, locked, onSaved })
         try {
             await chooseAiSample(questionId, text.trim());
             setSaved(true);
+            setSavedCopy(text.trim());
             if (onSaved) onSaved(text.trim());
         } catch (e) { setError(e.message); } finally { setBusy(''); }
     };
@@ -155,6 +164,15 @@ export default function ComposeSample({ questionId, seedText, locked, onSaved })
                         : saved ? <Check size={14} /> : <Save size={14} />}
                     {saved ? 'Saved as sample' : 'Save as sample'}
                 </button>
+                {savedCopy && (
+                    <button type="button" onClick={() => setShowSaved((v) => !v)}
+                            className={`px-4 py-2 rounded-lg border-2 text-sm font-semibold inline-flex items-center gap-2 ${
+                                showSaved ? 'border-[#eb7e37] bg-[#eb7e37]/10 text-[#eb7e37]'
+                                          : 'border-[#eb7e37]/50 text-[#eb7e37] hover:bg-[#eb7e37]/10'}`}>
+                        <FileText size={14} /> Saved draft
+                        <ChevronDown size={14} className={`transition-transform ${showSaved ? 'rotate-180' : ''}`} />
+                    </button>
+                )}
                 {undoText != null && (
                     <button type="button" onClick={() => { setText(undoText); setUndoText(null); setResult(null); setSaved(false); }}
                             disabled={disabled}
@@ -164,6 +182,24 @@ export default function ComposeSample({ questionId, seedText, locked, onSaved })
                     </button>
                 )}
             </div>
+
+            {savedCopy && showSaved && (
+                <div className="mt-4 rounded-xl border-2 border-[#eb7e37]/30 bg-[#eb7e37]/5 p-3">
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <p className="text-[11px] font-semibold text-[#eb7e37] uppercase tracking-wide">
+                            Saved draft · {savedCopy.split(/\s+/).length} words
+                        </p>
+                        {savedCopy !== text.trim() && (
+                            <button type="button" disabled={disabled}
+                                    onClick={() => { setUndoText(text); setText(savedCopy); setResult(null); setSaved(true); }}
+                                    className="text-xs font-semibold text-[#0096b1] hover:underline disabled:opacity-50">
+                                Load into the box to keep editing
+                            </button>
+                        )}
+                    </div>
+                    <p className="mt-1.5 text-sm text-gray-800 whitespace-pre-line leading-relaxed">{savedCopy}</p>
+                </div>
+            )}
 
             {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
 

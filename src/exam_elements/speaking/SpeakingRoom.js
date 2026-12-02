@@ -15,7 +15,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import useExamHeartbeat from '../../utils/useExamHeartbeat';
 import useTabSwitchCount from '../../utils/useTabSwitchCount';
 import {
-    AlertCircle, CheckCircle2, ChevronDown, Eye, Lightbulb, Loader2, LogOut, MicOff,
+    AlertCircle, CheckCircle2, Eye, Lightbulb, Loader2, LogOut, MicOff,
     Pause, Play, Send, Star, Volume2, SkipForward,
 } from 'lucide-react';
 import {
@@ -195,8 +195,6 @@ const Card = ({ className = '', children }) => (
 
 const HintPanel = ({ hints, part }) => {
     const [band, setBand] = useState(BANDS[1]);
-    // Mặc định đóng: mở phần gợi ý là để xem dàn bài, không phải để đọc lại bài cũ.
-    const [showPrev, setShowPrev] = useState(false);
     const vocab = (hints && hints.vocabulary) || {};
     const sample = (hints && hints.samples && hints.samples[band]) || '';
 
@@ -214,8 +212,8 @@ const HintPanel = ({ hints, part }) => {
                         đó là thứ học viên muốn liếc nhanh nhất khi luyện lại. */}
                     {hints.previous_best && (
                         <div className="rounded-xl border-2 border-[#eb7e37]/30 bg-[#eb7e37]/5 p-4">
-                            <button type="button" onClick={() => setShowPrev((v) => !v)}
-                                className="w-full flex items-center justify-between gap-2 text-left">
+                            {/* Always shown — no click needed. */}
+                            <div className="flex items-center gap-2">
                                 <span className="text-sm font-bold text-[#2b5356] inline-flex items-center gap-1.5">
                                     <Star size={14} className="text-[#eb7e37] fill-[#eb7e37]" />
                                     {hints.previous_best.label}
@@ -225,14 +223,10 @@ const HintPanel = ({ hints, part }) => {
                                         </span>
                                     )}
                                 </span>
-                                <ChevronDown size={16}
-                                    className={`text-gray-400 transition-transform ${showPrev ? 'rotate-180' : ''}`} />
-                            </button>
-                            {showPrev && (
-                                <p className="mt-2.5 text-sm text-gray-800 whitespace-pre-line">
-                                    {hints.previous_best.text}
-                                </p>
-                            )}
+                            </div>
+                            <p className="mt-2.5 text-sm text-gray-800 whitespace-pre-line">
+                                {hints.previous_best.text}
+                            </p>
                         </div>
                     )}
 

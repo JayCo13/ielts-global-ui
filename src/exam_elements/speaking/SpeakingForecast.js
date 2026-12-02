@@ -280,6 +280,8 @@ const SpeakingForecast = () => {
     // Câu đang mở khung soạn bài (feedback 28/09). Giữ cả object chứ không chỉ id vì khung
     // soạn cần hiện lại đề bài để học viên khỏi phải nhớ mình đang trả lời câu nào.
     const [composeQ, setComposeQ] = useState(null);
+    // Drafts saved this session — the topic's question list isn't reloaded after saving.
+    const [savedMap, setSavedMap] = useState({});
     const [starting, setStarting] = useState(false);
     const [query, setQuery] = useState('');           // tìm theo tên chủ đề
     // Jump straight to one topic group (Places, People…) instead of scrolling (feedback 2026-11-14).
@@ -630,7 +632,9 @@ const SpeakingForecast = () => {
                             </button>
                         </header>
                         <div className="p-5">
-                            <ComposeSample questionId={composeQ.question_id} seedText="" locked={false} />
+                            <ComposeSample questionId={composeQ.question_id} seedText="" locked={false}
+                                savedText={savedMap[composeQ.question_id] ?? composeQ.saved_sample}
+                                onSaved={(t) => setSavedMap((m) => ({ ...m, [composeQ.question_id]: t }))} />
                         </div>
                     </div>
                 </div>
