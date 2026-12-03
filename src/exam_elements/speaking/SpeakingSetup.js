@@ -169,6 +169,13 @@ const SpeakingSetup = () => {
         el.play().catch(() => { /* chưa có clip cho giọng này thì thôi */ });
     };
 
+    // Speaking VIP (live_vip; older backends only sent is_vip), or the one free trial on Part 1.
+    const liveVip = info ? (info.live_vip ?? !!info.is_vip) : false;
+    const canLive = liveVip || (!!info && testType === 'part1' && !info.live_trial_used);
+    useEffect(() => {
+        if (liveOn && info && !canLive) setLiveOn(false);
+    }, [liveOn, info, canLive]);
+
     const begin = async () => {
         setError('');
         setStarting(true);
@@ -183,7 +190,7 @@ const SpeakingSetup = () => {
                 forecast_month: useForecast ? forecastMonth : null,
                 priority,
             });
-            const live = mode === 'practice' && liveOn && info?.is_vip ? liveLang : null;   // Live Action: VIP only (2026-11-29)
+            const live = mode === 'practice' && liveOn && canLive ? liveLang : null;   // Live Action: VIP, or the one Part 1 trial
             if (live) rememberLive(data.attempt_id, live);
             navigate('/speaking_test', { state: { attemptId: data.attempt_id, plan: data.plan, live } });
         } catch (e) {
@@ -302,18 +309,29 @@ const SpeakingSetup = () => {
                         <div className="mt-4 pt-4 border-t border-gray-100">
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 {PRACTICE_STYLES.map((p) => {
-                                    // Live Action is VIP-only (2026-11-29): lock it here instead of a 403 mid-test.
-                                    const locked = p.value === true && !info.is_vip;
+                                    // Live Action: Speaking VIP, plus ONE free trial on a Part 1 mock
+                                    // (shared with the Forecast single-question trial). Part 2, Part 3
+                                    // and Full Test stay VIP only (feedback 03/12).
+                                    const isLive = p.value === true;
+                                    const locked = isLive && !canLive;
+                                    const trial = isLive && !liveVip && canLive;
+                                    const hint = !locked ? (trial ? 'Free accounts can try Live Action once on Part 1.' : p.hint)
+                                        : testType === 'part1' ? 'Free trial used. Upgrade to Speaking VIP to keep using it.'
+                                        : 'Part 2, Part 3 and Full Test: Speaking VIP only';
                                     return (
                                         <Choice key={String(p.value)} active={liveOn === p.value} label={p.label}
-                                            hint={locked ? 'VIP accounts only' : p.hint}
+                                            hint={hint}
                                             disabled={locked}
-                                            badge={locked ? <Lock size={15} className="text-[#eb7e37]" /> : undefined}
+                                            badge={locked ? <Lock size={15} className="text-[#eb7e37]" /> : trial ? (
+                                                <span className="shrink-0 text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-[#0096b1] text-white">
+                                                    Free trial
+                                                </span>
+                                            ) : undefined}
                                             onClick={() => setLiveOn(p.value)} />
                                     );
                                 })}
                             </div>
-                            {liveOn && info.is_vip && (
+                            {liveOn && canLive && (
                                 <div className="mt-4">
                                     <FeedbackLanguageSelect value={liveLang} onChange={setLiveLang} />
                                 </div>
