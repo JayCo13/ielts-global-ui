@@ -199,6 +199,14 @@ export default function ExaminerAvatar({ voice, size = 96, speaking = false, dim
                         <span className="block w-1.5 h-1.5 rounded-full bg-emerald-400" /> LIVE
                     </span>
                 )}
+                {!small && (
+                    // Red "IELTS" mark in the top-right corner, like an exam-room logo.
+                    <span aria-hidden="true" data-no-translate
+                          className="absolute top-1.5 right-2 text-[13px] font-black leading-none tracking-tight select-none"
+                          style={{ color: '#dc2626', textShadow: '0 1px 0 rgba(255,255,255,0.85)' }}>
+                        IELTS
+                    </span>
+                )}
                 {showName && !small && (
                     <span className="absolute bottom-1.5 left-1.5 rounded-md bg-black/55 px-1.5 py-0.5 text-[10px] font-semibold text-white"
                           data-no-translate>
