@@ -11,8 +11,8 @@ const Row = ({ label, children }) => (
 const Permission = () => (
   <PolicyLayout
     title="Business Information"
-    seoTitle="Business Owner Details | EnglishOnComputer"
-    seoDescription="Business owner details and contact information for EnglishOnComputer, an AI-powered online learning platform."
+    seoTitle="Business Owner Details | ieltscomputertest.com"
+    seoDescription="Business owner details and contact information for ieltscomputertest.com, an AI-powered online learning platform."
     path="/permission"
   >
     <dl>
@@ -27,7 +27,7 @@ const Permission = () => (
       </Row>
       <Row label="Industry">AI-powered online learning platform</Row>
     </dl>
-    <p className="mt-8 text-center text-sm text-gray-500">© 2026 EnglishOnComputer</p>
+    <p className="mt-8 text-center text-sm text-gray-500">© 2026 ieltscomputertest.com</p>
   </PolicyLayout>
 );
 

@@ -396,7 +396,7 @@ function ApplyModal({ open, onClose, countries, languages, captchaSiteKey }) {
               <button type="button" onClick={() => (step > 0 && step < 4 ? setStep(step - 1) : onClose())} className="p-2 -ml-2 rounded-full hover:bg-gray-100" aria-label="Back">
                 {step > 0 && step < 4 ? <ChevronLeft className="w-5 h-5" /> : <X className="w-5 h-5" />}
               </button>
-              <span className="font-extrabold tracking-tight" style={{ color: NAVY }}>EnglishOnComputer Creators</span>
+              <span className="font-extrabold tracking-tight" style={{ color: NAVY }}>ieltscomputertest.com Creators</span>
               <span className="w-9" />
             </div>
             {step < 4 && (
@@ -566,8 +566,8 @@ export default function WorkWithUs() {
   return (
     <div className="min-h-screen bg-white flex flex-col">
       <Seo
-        title="Work With Us – Become a Creator | EnglishOnComputer"
-        description="Create short videos for EnglishOnComputer and earn from views plus a commission on every purchase through your link. No experience needed, no upfront costs."
+        title="Work With Us – Become a Creator | ieltscomputertest.com"
+        description="Create short videos for ieltscomputertest.com and earn from views plus a commission on every purchase through your link. No experience needed, no upfront costs."
         path="/work-with-us"
       />
       <Navbar />

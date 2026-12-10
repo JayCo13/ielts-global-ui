@@ -27,8 +27,8 @@ const Instruction = () => {
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
       <Seo
-        title="How to Use EnglishOnComputer | Instructions"
-        description="Step-by-step instructions for practicing Listening, Reading, Writing and Speaking on EnglishOnComputer."
+        title="How to Use ieltscomputertest.com | Instructions"
+        description="Step-by-step instructions for practicing Listening, Reading, Writing and Speaking on ieltscomputertest.com."
         path="/instruction"
       />
       <Navbar />

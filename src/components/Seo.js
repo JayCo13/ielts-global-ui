@@ -7,11 +7,11 @@ import { Helmet } from 'react-helmet-async';
 // through <HelmetProvider>). Keeps every public page's <head> consistent and
 // gives Google/AI answer-engines unique, crawlable signals per route.
 
-export const SITE_URL = 'https://englishoncomputer.com';
-export const SITE_NAME = 'EnglishOnComputer';
+export const SITE_URL = 'https://ieltscomputertest.com';
+export const SITE_NAME = 'ieltscomputertest.com';
 export const DEFAULT_IMAGE = `${SITE_URL}/img/logo-ielts.png`;
 export const DEFAULT_TITLE =
-  'EnglishOnComputer – Learn IELTS Online with AI-Powered Tools';
+  'ieltscomputertest.com – Learn IELTS Online with AI-Powered Tools';
 export const DEFAULT_DESCRIPTION =
   'An online IELTS learning platform with practical lessons and AI-powered tools. Improve your listening, speaking, reading and writing skills anytime, anywhere, at a low and affordable cost.';
 

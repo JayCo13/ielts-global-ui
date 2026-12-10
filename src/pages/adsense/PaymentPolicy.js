@@ -4,13 +4,13 @@ import PolicyLayout, { Section, Bullets, Steps, ContactBlock } from '../../compo
 const PaymentPolicy = () => (
   <PolicyLayout
     title="Payment Policy"
-    subtitle="Applicable to the e-commerce website: EnglishOnComputer.com"
-    seoTitle="Payment Policy | EnglishOnComputer"
-    seoDescription="Accepted payment methods and the payment process on EnglishOnComputer.com."
+    subtitle="Applicable to the e-commerce website: ieltscomputertest.com"
+    seoTitle="Payment Policy | ieltscomputertest.com"
+    seoDescription="Accepted payment methods and the payment process on ieltscomputertest.com."
     path="/payment-policy"
   >
     <p className="text-gray-700 mb-7">
-      <strong>EnglishOnComputer.com</strong> provides secure and convenient payment methods to ensure a smooth purchasing
+      <strong>ieltscomputertest.com</strong> provides secure and convenient payment methods to ensure a smooth purchasing
       experience for our customers.
     </p>
 

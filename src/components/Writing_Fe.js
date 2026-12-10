@@ -484,7 +484,7 @@ const Writing_Fe = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       <Seo
-        title="English Writing Practice Tasks | EnglishOnComputer"
+        title="English Writing Practice Tasks | ieltscomputertest.com"
         description={`Practice your IELTS writing skills. Includes tasks like ${tests.slice(0, 3).map(t => t.title).join(', ')}...`}
         path="/writing_list"
       />

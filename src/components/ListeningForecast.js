@@ -249,7 +249,7 @@ const ListeningForecast = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       <Seo
-        title="IELTS Listening Forecast Tests | EnglishOnComputer"
+        title="IELTS Listening Forecast Tests | ieltscomputertest.com"
         description={`Practice IELTS listening with our forecast tests${items.length ? ` like ${items.slice(0, 3).map(i => i.exam_title).join(', ')}` : ''}. A star marks Very Important tests to prioritise.`}
         path="/listening_forecast"
         jsonLd={{

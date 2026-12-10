@@ -172,11 +172,11 @@ const Navbar = () => {
             <div className="max-w-7xl w-full mx-auto px-4 flex justify-between items-center">
                 <div className={`w-48 flex items-center transition-all duration-300 ${isScrolled ? 'scale-80' : 'scale-100'
                     }`}>
-                    <Link to="/" className="flex items-center gap-2.5" aria-label="EnglishOnComputer home">
-                        <img src="/img/logo-kangaroo.webp" alt="IELTS EnglishOnComputer logo" className="h-12 w-12 object-contain shrink-0" />
+                    <Link to="/" className="flex items-center gap-2.5" aria-label="ieltscomputertest.com home">
+                        <img src="/img/logo-kangaroo.webp" alt="IELTS ieltscomputertest.com logo" className="h-12 w-12 object-contain shrink-0" />
                         <span className="leading-none" data-no-translate>
                             <span className="block text-[#e11d2a] font-extrabold tracking-wide text-xl">IELTS</span>
-                            <span className="block text-white font-semibold tracking-wide text-[11px] mt-0.5">Englishoncomputer.com</span>
+                            <span className="block text-white font-semibold tracking-wide text-[11px] mt-0.5">ieltscomputertest.com</span>
                         </span>
                     </Link>
                 </div>

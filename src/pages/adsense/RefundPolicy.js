@@ -4,9 +4,9 @@ import PolicyLayout, { Section, Bullets, Steps, ContactBlock, EmailLink } from '
 const RefundPolicy = () => (
   <PolicyLayout
     title="Refund Policy"
-    subtitle="Applicable to the e-commerce website: EnglishOnComputer.com"
-    seoTitle="Refund Policy | EnglishOnComputer"
-    seoDescription="Refund policy for digital products purchased on EnglishOnComputer.com."
+    subtitle="Applicable to the e-commerce website: ieltscomputertest.com"
+    seoTitle="Refund Policy | ieltscomputertest.com"
+    seoDescription="Refund policy for digital products purchased on ieltscomputertest.com."
     path="/refund-policy"
   >
     <Section title="1. General Policy">

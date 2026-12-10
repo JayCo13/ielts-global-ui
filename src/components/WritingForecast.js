@@ -293,7 +293,7 @@ const WritingForecast = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       <Seo
-        title="IELTS Writing Forecast Tasks | EnglishOnComputer"
+        title="IELTS Writing Forecast Tasks | ieltscomputertest.com"
         description={`Practice IELTS writing with our forecast tasks${items.length ? ` like ${items.slice(0, 3).map(i => i.exam_title).join(', ')}` : ''}. A star marks Very Important tasks to prioritise.`}
         path="/writing_forecast"
         jsonLd={{

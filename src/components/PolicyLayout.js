@@ -4,7 +4,7 @@ import Navbar from './Navbar';
 import Footer from './Footer';
 import Seo from './Seo';
 
-// Contact details shared by every About / Policy page (EnglishOnComputer).
+// Contact details shared by every About / Policy page (ieltscomputertest.com).
 export const CONTACT_EMAIL = 'EnglishOnComputer.global@gmail.com';
 export const WHATSAPP_DISPLAY = '+84 964 996 195';
 export const WHATSAPP_URL = 'https://wa.me/84964996195';
@@ -63,7 +63,7 @@ const PolicyLayout = ({ title, subtitle, seoTitle, seoDescription, path, childre
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col w-full">
-      <Seo title={seoTitle || `${title} | EnglishOnComputer`} description={seoDescription} path={path} />
+      <Seo title={seoTitle || `${title} | ieltscomputertest.com`} description={seoDescription} path={path} />
       <Navbar />
       <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-8">
         <motion.div

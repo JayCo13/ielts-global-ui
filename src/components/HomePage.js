@@ -20,7 +20,7 @@ import AnnouncementsSection from './AnnouncementsSection';
 import EmailVerifyBanner from './EmailVerifyBanner';
 
 // ─────────────────────────────────────────────────────────────────────────────
-// EnglishOnComputer homepage (v2 layout).
+// ieltscomputertest.com homepage (v2 layout).
 // Palette follows the logo: deep navy, bright blue and orange.
 // Copy for "What We Offer" / "Who Is It For?" is the brief's wording, verbatim.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -184,7 +184,7 @@ function PracticeRoomPreview() {
           <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
           <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
           <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
-          <span className="ml-3 text-[11px] font-medium tracking-wide text-white/50">englishoncomputer.com</span>
+          <span className="ml-3 text-[11px] font-medium tracking-wide text-white/50">ieltscomputertest.com</span>
         </div>
 
         {/* skill tabs */}
@@ -358,13 +358,13 @@ const HomePage = () => {
           {
             '@context': 'https://schema.org',
             '@type': 'Course',
-            name: 'EnglishOnComputer – Online English Learning',
+            name: 'ieltscomputertest.com – Online English Learning',
             description:
               'An online IELTS learning platform with practical lessons and AI-powered tools to improve listening, speaking, reading and writing skills.',
             provider: {
               '@type': 'EducationalOrganization',
-              name: 'EnglishOnComputer',
-              sameAs: 'https://englishoncomputer.com',
+              name: 'ieltscomputertest.com',
+              sameAs: 'https://ieltscomputertest.com',
             },
           },
           {
@@ -373,7 +373,7 @@ const HomePage = () => {
             mainEntity: [
               {
                 '@type': 'Question',
-                name: 'What does EnglishOnComputer offer?',
+                name: 'What does ieltscomputertest.com offer?',
                 acceptedAnswer: {
                   '@type': 'Answer',
                   text:
@@ -382,7 +382,7 @@ const HomePage = () => {
               },
               {
                 '@type': 'Question',
-                name: 'Who is EnglishOnComputer for?',
+                name: 'Who is ieltscomputertest.com for?',
                 acceptedAnswer: {
                   '@type': 'Answer',
                   text:
@@ -588,7 +588,7 @@ const HomePage = () => {
                 Our platform is designed for anyone who wants to learn or teach IELTS online.
               </p>
               <div className="mt-8 hidden lg:block rounded-[26px] border border-[#e3ecf7] bg-white p-7 shadow-[0_24px_60px_-30px_rgba(11,36,71,0.35)]">
-                <img src="/img/logo-kangaroo.webp" alt="IELTS EnglishOnComputer.com" className="w-56 h-auto mx-auto" />
+                <img src="/img/logo-kangaroo.webp" alt="IELTS ieltscomputertest.com" className="w-56 h-auto mx-auto" />
               </div>
             </motion.div>
           </div>
@@ -703,7 +703,7 @@ const HomePage = () => {
                 <p className="text-2xl sm:text-3xl font-extrabold leading-snug max-w-2xl">
                   “Learn smarter with AI, improve your IELTS, and take your skills to the next level.”
                 </p>
-                <p className="mt-3 text-white/70 font-medium">— EnglishOnComputer Team</p>
+                <p className="mt-3 text-white/70 font-medium">— ieltscomputertest.com Team</p>
               </div>
               <div className="flex flex-wrap gap-3">
                 <Link

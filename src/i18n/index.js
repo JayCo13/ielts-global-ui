@@ -1,4 +1,4 @@
-// Runtime UI translation for EnglishOnComputer.
+// Runtime UI translation for ieltscomputertest.com.
 //
 // The app's copy is written inline in JSX (English). Rather than converting ~130
 // files to translation keys, the interface is translated in the browser:

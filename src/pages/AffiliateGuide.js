@@ -65,8 +65,8 @@ export default function AffiliateGuide() {
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
       <Seo
-        title="Affiliate Program Guide | EnglishOnComputer"
-        description="Share your EnglishOnComputer affiliate link and earn a 5% commission on every VIP purchase made by the accounts you refer."
+        title="Affiliate Program Guide | ieltscomputertest.com"
+        description="Share your ieltscomputertest.com affiliate link and earn a 5% commission on every VIP purchase made by the accounts you refer."
         path="/affiliate-guide"
       />
       <Navbar />

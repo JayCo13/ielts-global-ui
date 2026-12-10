@@ -4,13 +4,13 @@ import PolicyLayout, { Section, Bullets, Steps, ContactBlock } from '../../compo
 const DeliPolicy = () => (
   <PolicyLayout
     title="Delivery Policy"
-    subtitle="Applicable to the e-commerce website: EnglishOnComputer.com"
-    seoTitle="Delivery Policy | EnglishOnComputer"
-    seoDescription="How digital products and services are delivered on EnglishOnComputer.com."
+    subtitle="Applicable to the e-commerce website: ieltscomputertest.com"
+    seoTitle="Delivery Policy | ieltscomputertest.com"
+    seoDescription="How digital products and services are delivered on ieltscomputertest.com."
     path="/deli-policy"
   >
     <p className="text-gray-700 mb-7">
-      This Shipping and Delivery Policy outlines how products and services are delivered on EnglishOnComputer.com.
+      This Shipping and Delivery Policy outlines how products and services are delivered on ieltscomputertest.com.
     </p>
 
     <Section title="1. Delivery Method / Service Provision">

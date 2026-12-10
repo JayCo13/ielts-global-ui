@@ -300,7 +300,7 @@ const Speaking_Fe = () => {
     return (
         <div className="min-h-screen bg-gray-50">
             <Seo
-                title="English Speaking Practice | EnglishOnComputer"
+                title="English Speaking Practice | ieltscomputertest.com"
                 description={`Practice your IELTS speaking skills. Includes materials like ${materials.slice(0, 3).map(m => m.title).join(', ')}...`}
                 path="/speaking_list"
             />

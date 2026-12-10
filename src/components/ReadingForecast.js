@@ -232,7 +232,7 @@ const ReadingForecast = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       <Seo
-        title="IELTS Reading Forecast Tests | EnglishOnComputer"
+        title="IELTS Reading Forecast Tests | ieltscomputertest.com"
         description={`Practice IELTS reading with our forecast tests${items.length ? ` like ${items.slice(0, 3).map(i => i.exam_title).join(', ')}` : ''}. A star marks Very Important tests to prioritise.`}
         path="/reading_forecast"
         jsonLd={{

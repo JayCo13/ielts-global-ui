@@ -25,7 +25,7 @@ const Footer = () => {
                         <div className='flex items-center justify-center gap-6'>
                             <img
                                 src="/img/logo-kangaroo.webp"
-                                alt="IELTS EnglishOnComputer logo"
+                                alt="IELTS ieltscomputertest.com logo"
                                 className="h-28 w-auto mb-4"
                             />
                         </div>
@@ -199,7 +199,7 @@ const Footer = () => {
                 {/* Bottom Copyright and legal links */}
                 <div className="justify-center items-center text-gray-500 text-md">
                     <div className="order-2 md:order-1 text-center mb-4 md:mb-0">
-                        <p>© 2026 EnglishOnComputer. All rights reserved</p>
+                        <p>© 2026 ieltscomputertest.com. All rights reserved</p>
                     </div>
                 </div>
 

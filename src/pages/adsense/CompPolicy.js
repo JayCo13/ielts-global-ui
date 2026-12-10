@@ -4,13 +4,13 @@ import PolicyLayout, { Section, Bullets, Steps, ContactBlock } from '../../compo
 const CompPolicy = () => (
   <PolicyLayout
     title="Terms and Conditions"
-    subtitle="Applicable to the e-commerce website: EnglishOnComputer.com"
-    seoTitle="Terms and Conditions | EnglishOnComputer"
-    seoDescription="Terms and Conditions governing the purchase and use of products and services on EnglishOnComputer.com."
+    subtitle="Applicable to the e-commerce website: ieltscomputertest.com"
+    seoTitle="Terms and Conditions | ieltscomputertest.com"
+    seoDescription="Terms and Conditions governing the purchase and use of products and services on ieltscomputertest.com."
     path="/comp-policy"
   >
     <p className="text-gray-700 mb-7">
-      These Terms and Conditions govern the purchase and use of products and services on <strong>EnglishOnComputer.com</strong>
+      These Terms and Conditions govern the purchase and use of products and services on <strong>ieltscomputertest.com</strong>
     </p>
 
     <Section title="1. Scope of Service">

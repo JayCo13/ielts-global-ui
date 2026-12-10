@@ -4,12 +4,12 @@ import PolicyLayout, { Section, Bullets, EmailLink, WhatsAppLink } from '../../c
 const PrivacyPolicy = () => (
   <PolicyLayout
     title="Privacy Policy"
-    seoTitle="Privacy Policy | EnglishOnComputer"
-    seoDescription="How EnglishOnComputer.com collects, uses, and safeguards your personal information."
+    seoTitle="Privacy Policy | ieltscomputertest.com"
+    seoDescription="How ieltscomputertest.com collects, uses, and safeguards your personal information."
     path="/privacy-policy"
   >
     <p className="text-gray-700 mb-7">
-      <strong>EnglishOnComputer.com</strong> is committed to protecting the privacy and personal information of our users. This
+      <strong>ieltscomputertest.com</strong> is committed to protecting the privacy and personal information of our users. This
       policy explains how we collect, use, and safeguard your information when you use our website and services.
     </p>
 
@@ -47,7 +47,7 @@ const PrivacyPolicy = () => (
     <Section title="4. Entities That May Access the Information">
       <Bullets
         items={[
-          'Order management staff and customer service team of EnglishOnComputer.com',
+          'Order management staff and customer service team of ieltscomputertest.com',
           'Competent state authorities upon legal request',
           'Trusted third-party service providers (such as payment processors and analytics tools) who assist in operating our platform',
           'We do not sell, exchange, or share customer personal information with third parties beyond what is necessary for service delivery.',
