@@ -3,8 +3,8 @@ import React from 'react';
 // Owner / data-controller details (2026-12-11). One source for the footer, the Business
 // Information page and the privacy policy — keep in line with the business registration.
 export const BUSINESS = {
-  nameVi: 'Hộ Kinh Doanh Thi IELTS Ta Jun',
-  nameEn: 'Thi IELTS Ta Jun Household Business',
+  nameVi: 'Hộ Kinh Doanh IELTS Ta Jun',
+  nameEn: 'IELTS Ta Jun Household Business',
   ownerVi: 'Lê Tiết An',
   ownerEn: 'LE TIET AN',
   taxId: '072091003266',
