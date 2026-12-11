@@ -8,6 +8,9 @@ import { startStatusPing } from '../utils/statusManager';
 import secureStorage from '../utils/secureStorage';
 import API_BASE from '../config/api';
 import fetchWithTimeout from '../utils/fetchWithTimeout';
+import ConsentCheckbox from '../components/ConsentCheckbox';
+import GoogleConsentModal from '../components/GoogleConsentModal';
+import { recordConsent, markPendingGoogleConsent } from '../utils/consent';
 
 const Register = () => {
   const navigate = useNavigate();
@@ -32,6 +35,10 @@ const Register = () => {
   const [confirmPasswordVisible, setConfirmPasswordVisible] = useState(false);
   const [isVerifyingEmail, setIsVerifyingEmail] = useState(false);
   const [isEmailValid, setIsEmailValid] = useState(false);
+  // Privacy consent (Law 91/2025/QH15): never pre-ticked.
+  const [consentChecked, setConsentChecked] = useState(false);
+  const [consentError, setConsentError] = useState('');
+  const [showGoogleConsent, setShowGoogleConsent] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -273,6 +280,13 @@ const Register = () => {
       isValid = false;
     }
 
+    if (!consentChecked) {
+      setConsentError('Please agree to the Terms of Use and the Personal Data Protection Policy to create an account.');
+      isValid = false;
+    } else {
+      setConsentError('');
+    }
+
     setErrors(newErrors);
     return isValid;
   };
@@ -305,6 +319,9 @@ const Register = () => {
         // Store token in localStorage
         localStorage.setItem('token', data.access_token);
         localStorage.setItem('username', data.username);
+
+        // Keep proof of the consent the user just gave (fire-and-forget).
+        recordConsent(data.access_token, 'register');
 
         // Show success message
         setRegistrationSuccess(true);
@@ -368,8 +385,14 @@ const Register = () => {
       setErrors(prev => ({ ...prev, general: 'Google login failed: ' + error }));
     }
   }, [navigate]);
-  // Add Google login handler
-  const handleGoogleLogin = async () => {
+  // Add Google login handler — the consent pop-up comes first (see GoogleConsentModal).
+  const handleGoogleLogin = () => {
+    setShowGoogleConsent(true);
+  };
+
+  const continueWithGoogle = async () => {
+    setShowGoogleConsent(false);
+    markPendingGoogleConsent();
     try {
       // Redirect to the new Google auth endpoint
       window.location.href = `${API_BASE}/google-auth`;
@@ -647,6 +670,13 @@ const Register = () => {
                     )}
                   </div>
 
+                  {/* Privacy consent (required, not pre-ticked) */}
+                  <ConsentCheckbox
+                    checked={consentChecked}
+                    onChange={(v) => { setConsentChecked(v); if (v) setConsentError(''); }}
+                    error={consentError}
+                  />
+
                   {/* Submit button */}
                   <button
                     type="submit"
@@ -687,6 +717,11 @@ const Register = () => {
                     Already have an account?? <Link to="/login" className="text-lime-500 hover:text-lime-600 font-medium">Login</Link>
                   </p>
                 </form>
+                <GoogleConsentModal
+                  isOpen={showGoogleConsent}
+                  onClose={() => setShowGoogleConsent(false)}
+                  onContinue={continueWithGoogle}
+                />
               </div>
             </div>
           </div>

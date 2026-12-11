@@ -9,6 +9,8 @@ import secureStorage from '../utils/secureStorage';
 import { startStatusPing } from '../utils/statusManager';
 import API_BASE from '../config/api';
 import fetchWithTimeout from '../utils/fetchWithTimeout';
+import GoogleConsentModal from '../components/GoogleConsentModal';
+import { hasLocalConsent, markPendingGoogleConsent } from '../utils/consent';
 
 // Warning Dialog Component
 const WarningDialog = ({ message, isOpen, onClose, countdownTime = 30 }) => {
@@ -140,8 +142,22 @@ const LoginForm = () => {
     } catch (e) { /* sessionStorage unavailable — skip prefill */ }
   }, []);
 
+  // Google can also CREATE an account from this page, so the consent pop-up is shown
+  // first — unless this browser has already agreed to the current policy version.
+  const [showGoogleConsent, setShowGoogleConsent] = useState(false);
+
+  const handleGoogleLogin = () => {
+    if (hasLocalConsent()) {
+      continueWithGoogle();
+    } else {
+      setShowGoogleConsent(true);
+    }
+  };
+
   // Update Google login handler to use the new endpoint
-  const handleGoogleLogin = async () => {
+  const continueWithGoogle = async () => {
+    setShowGoogleConsent(false);
+    markPendingGoogleConsent();
     try {
       // Redirect to the new Google auth endpoint
       window.location.href = `${API_BASE}/google-auth`;
@@ -469,6 +485,12 @@ const LoginForm = () => {
           </div>
         </div>
       </div>
+
+      <GoogleConsentModal
+        isOpen={showGoogleConsent}
+        onClose={() => setShowGoogleConsent(false)}
+        onContinue={continueWithGoogle}
+      />
 
       {/* Warning Dialog */}
       <AnimatePresence>

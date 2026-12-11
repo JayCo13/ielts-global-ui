@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { startStatusPing } from '../utils/statusManager';
+import { flushPendingConsent } from '../utils/consent';
 
 const AuthCallback = () => {
   const navigate = useNavigate();
@@ -59,6 +60,9 @@ const AuthCallback = () => {
         if (unique_session_id) {
           localStorage.setItem('unique_session_id', unique_session_id);
         }
+
+        // Google sign-in: send the consent ticked in the pop-up before the redirect.
+        flushPendingConsent(token);
 
         // Start status ping
         startStatusPing();

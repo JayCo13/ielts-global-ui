@@ -1,5 +1,6 @@
 import React from 'react';
 import PolicyLayout, { EmailLink, WhatsAppLink } from '../../components/PolicyLayout';
+import { BUSINESS } from '../../components/BusinessInfo';
 
 const Row = ({ label, children }) => (
   <div className="py-4 border-b border-gray-100 last:border-b-0 sm:grid sm:grid-cols-3 sm:gap-4">
@@ -16,11 +17,13 @@ const Permission = () => (
     path="/permission"
   >
     <dl>
+      <Row label="Operator">{BUSINESS.nameEn}<span className="block text-sm text-gray-500">{BUSINESS.nameVi}</span></Row>
       <Row label="Owner">LE TIET AN</Row>
       <Row label="Tax ID">
         <span className="block text-sm text-gray-500">Tax Identification Number:</span>
         072091003266
       </Row>
+      <Row label="Address">{BUSINESS.addressEn}</Row>
       <Row label="Contact">
         <p><span className="font-medium">Email:</span> <EmailLink /></p>
         <p className="mt-1"><span className="font-medium">WhatsApp:</span> <WhatsAppLink /></p>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { OwnerInfoBlock } from './BusinessInfo';
 const Footer = () => {
     const fadeInUp = {
         hidden: { opacity: 0, y: 20 },
@@ -201,6 +202,11 @@ const Footer = () => {
                     <div className="order-2 md:order-1 text-center mb-4 md:mb-0">
                         <p>© 2026 ieltscomputertest.com. All rights reserved</p>
                     </div>
+                </div>
+
+                {/* Owner information (required business disclosure) */}
+                <div className="mt-4 pt-4 border-t border-gray-200">
+                    <OwnerInfoBlock />
                 </div>
 
                 {/* Trademark Disclaimer */}
