@@ -3,12 +3,12 @@ import { useLocation } from 'react-router-dom';
 import PolicyLayout, { Section, Bullets, EmailLink, WhatsAppLink } from '../../components/PolicyLayout';
 import { BUSINESS } from '../../components/BusinessInfo';
 
-// Personal Data Protection Policy — rewritten 2026-12-11 for Vietnam's Law on Personal Data
+// Personal Data Protection Policy — rewritten 2026-12-11 (2.4 promotional email opt-in added 2026-12-16) for Vietnam's Law on Personal Data
 // Protection No. 91/2025/QH15 and Decree 356/2025/ND-CP. English is shown by default; the
 // Vietnamese text (?lang=vi) is the version filed with the authorities. Keep both in step:
 // when the policy changes, update UPDATED_* here and POLICY_VERSION in utils/consent.js.
-const UPDATED_EN = '11 December 2026';
-const UPDATED_VI = '11/12/2026';
+const UPDATED_EN = '16 December 2026';
+const UPDATED_VI = '16/12/2026';
 
 const Sub = ({ title, children }) => (
   <div className="space-y-2">
@@ -138,9 +138,12 @@ const PolicyEN = () => (
           'Security alerts and other necessary account notices.',
         ]} />
       </Sub>
-      <Sub title="2.4. No advertising emails">
-        <p>We do not use your email address to send advertising, product promotion or spam.</p>
-        <p>We do not give your email address to third parties for their marketing.</p>
+      <Sub title="2.4. Promotional and marketing emails">
+        <Bullets items={[
+          'We use your email address to send news about our products and services, special offers or other marketing content only if you have actively agreed to receive it (a separate, optional box at sign-up or in your profile, never pre-ticked). Your account works the same whether or not you tick it.',
+          'You can refuse promotional emails or withdraw your consent at any time: untick the box in your profile, or click the unsubscribe link at the bottom of any promotional email. Once we receive your choice, we stop sending you promotional and marketing emails.',
+          'We do not give your email address to third parties for their advertising or commercial marketing without your consent.',
+        ]} />
       </Sub>
       <Sub title="2.5. Security and legal compliance">
         <Bullets items={[
@@ -422,9 +425,12 @@ const PolicyVI = () => (
           'Cảnh báo bảo mật và các thông báo cần thiết khác liên quan đến tài khoản.',
         ]} />
       </Sub>
-      <Sub title="2.4. Cam kết không gửi email quảng cáo">
-        <p>Website không sử dụng địa chỉ email của người dùng để gửi email quảng cáo, tiếp thị sản phẩm hoặc thư rác (spam).</p>
-        <p>Chúng tôi không cung cấp địa chỉ email của người dùng cho bên thứ ba để thực hiện hoạt động tiếp thị thương mại.</p>
+      <Sub title="2.4. Gửi email quảng cáo và tiếp thị">
+        <Bullets items={[
+          'Website chỉ sử dụng địa chỉ email của người dùng để gửi thông tin quảng bá, giới thiệu sản phẩm, dịch vụ, chương trình ưu đãi hoặc nội dung tiếp thị khi người dùng đã chủ động đồng ý nhận những thông tin này (ô tích chọn riêng, không bắt buộc và không được đánh dấu sẵn, khi đăng ký hoặc trong trang hồ sơ). Không tích chọn ô này vẫn tạo và sử dụng tài khoản bình thường.',
+          'Người dùng có quyền từ chối nhận email quảng cáo hoặc rút lại sự đồng ý bất cứ lúc nào, bằng cách bỏ tích chọn trong trang hồ sơ hoặc bấm liên kết hủy đăng ký ở cuối mỗi email quảng cáo. Khi nhận được yêu cầu từ chối, chúng tôi sẽ ngừng gửi các email quảng cáo, tiếp thị tương ứng.',
+          'Website không cung cấp địa chỉ email của người dùng cho bên thứ ba để thực hiện hoạt động quảng cáo hoặc tiếp thị thương mại khi chưa có sự đồng ý của người dùng.',
+        ]} />
       </Sub>
       <Sub title="2.5. Bảo mật và tuân thủ pháp luật">
         <Bullets items={[

@@ -27,4 +27,21 @@ const ConsentCheckbox = ({ checked, onChange, error, id = 'privacy-consent' }) =
   </div>
 );
 
+// Optional second box: promotional email. Never pre-ticked and never required — the
+// account is created either way; without it the user only gets service emails.
+export const MarketingConsentCheckbox = ({ checked, onChange, id = 'marketing-consent', label }) => (
+  <label htmlFor={id} className="flex items-start gap-3 cursor-pointer select-none">
+    <input
+      id={id}
+      type="checkbox"
+      checked={checked}
+      onChange={(e) => onChange(e.target.checked)}
+      className="mt-1 h-4 w-4 shrink-0 rounded border-gray-300 text-lime-600 focus:ring-lime-500 cursor-pointer"
+    />
+    <span className="text-sm text-gray-700 leading-relaxed">
+      {label || 'I agree to receive emails from ieltscomputertest.com about new products, new features, special offers and other promotional news.'}
+    </span>
+  </label>
+);
+
 export default ConsentCheckbox;

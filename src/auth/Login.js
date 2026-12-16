@@ -155,9 +155,9 @@ const LoginForm = () => {
   };
 
   // Update Google login handler to use the new endpoint
-  const continueWithGoogle = async () => {
+  const continueWithGoogle = async (marketing = false) => {
     setShowGoogleConsent(false);
-    markPendingGoogleConsent();
+    markPendingGoogleConsent(marketing);
     try {
       // Redirect to the new Google auth endpoint
       window.location.href = `${API_BASE}/google-auth`;

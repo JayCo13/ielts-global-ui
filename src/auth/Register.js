@@ -8,7 +8,7 @@ import { startStatusPing } from '../utils/statusManager';
 import secureStorage from '../utils/secureStorage';
 import API_BASE from '../config/api';
 import fetchWithTimeout from '../utils/fetchWithTimeout';
-import ConsentCheckbox from '../components/ConsentCheckbox';
+import ConsentCheckbox, { MarketingConsentCheckbox } from '../components/ConsentCheckbox';
 import GoogleConsentModal from '../components/GoogleConsentModal';
 import { recordConsent, markPendingGoogleConsent } from '../utils/consent';
 
@@ -38,6 +38,7 @@ const Register = () => {
   // Privacy consent (Law 91/2025/QH15): never pre-ticked.
   const [consentChecked, setConsentChecked] = useState(false);
   const [consentError, setConsentError] = useState('');
+  const [marketingOptIn, setMarketingOptIn] = useState(false); // optional, promotional email
   const [showGoogleConsent, setShowGoogleConsent] = useState(false);
 
   const handleChange = (e) => {
@@ -321,7 +322,7 @@ const Register = () => {
         localStorage.setItem('username', data.username);
 
         // Keep proof of the consent the user just gave (fire-and-forget).
-        recordConsent(data.access_token, 'register');
+        recordConsent(data.access_token, 'register', marketingOptIn);
 
         // Show success message
         setRegistrationSuccess(true);
@@ -390,9 +391,9 @@ const Register = () => {
     setShowGoogleConsent(true);
   };
 
-  const continueWithGoogle = async () => {
+  const continueWithGoogle = async (marketing = false) => {
     setShowGoogleConsent(false);
-    markPendingGoogleConsent();
+    markPendingGoogleConsent(marketing);
     try {
       // Redirect to the new Google auth endpoint
       window.location.href = `${API_BASE}/google-auth`;
@@ -676,6 +677,10 @@ const Register = () => {
                     onChange={(v) => { setConsentChecked(v); if (v) setConsentError(''); }}
                     error={consentError}
                   />
+                  {/* Promotional email (optional, not pre-ticked) */}
+                  <div className="mt-3">
+                    <MarketingConsentCheckbox checked={marketingOptIn} onChange={setMarketingOptIn} />
+                  </div>
 
                   {/* Submit button */}
                   <button

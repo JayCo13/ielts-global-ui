@@ -1,14 +1,15 @@
 import React, { useEffect, useState } from 'react';
-import ConsentCheckbox from './ConsentCheckbox';
+import ConsentCheckbox, { MarketingConsentCheckbox } from './ConsentCheckbox';
 
 // Shown before redirecting to Google, so no Google account data is collected before the
 // user has agreed to the policy and confirmed their age. The box starts unticked every time.
 const GoogleConsentModal = ({ isOpen, onClose, onContinue }) => {
   const [checked, setChecked] = useState(false);
+  const [marketing, setMarketing] = useState(false); // optional
   const [error, setError] = useState('');
 
   useEffect(() => {
-    if (isOpen) { setChecked(false); setError(''); }
+    if (isOpen) { setChecked(false); setMarketing(false); setError(''); }
   }, [isOpen]);
 
   useEffect(() => {
@@ -25,7 +26,7 @@ const GoogleConsentModal = ({ isOpen, onClose, onContinue }) => {
       setError('Please tick the box to continue with Google.');
       return;
     }
-    onContinue();
+    onContinue(marketing);
   };
 
   return (
@@ -43,6 +44,9 @@ const GoogleConsentModal = ({ isOpen, onClose, onContinue }) => {
         </p>
         <div className="mt-4">
           <ConsentCheckbox id="google-privacy-consent" checked={checked} onChange={(v) => { setChecked(v); if (v) setError(''); }} error={error} />
+        </div>
+        <div className="mt-3">
+          <MarketingConsentCheckbox id="google-marketing-consent" checked={marketing} onChange={setMarketing} />
         </div>
         <div className="mt-6 flex flex-col-reverse sm:flex-row sm:justify-end gap-3">
           <button

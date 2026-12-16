@@ -2,6 +2,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import API_BASE from '../config/api';
 import fetchWithTimeout from '../utils/fetchWithTimeout';
+import { MarketingConsentCheckbox } from './ConsentCheckbox';
+import { getMarketingConsent, setMarketingConsent } from '../utils/consent';
 
 // In EditProfile.js, modify the component definition:
 const EditProfile = ({ onProfileUpdate }) => {
@@ -21,6 +23,12 @@ const EditProfile = ({ onProfileUpdate }) => {
   const [code, setCode] = useState('');
   const [verifyLoading, setVerifyLoading] = useState(false);
   const [verifyMsg, setVerifyMsg] = useState('');
+  // Promotional-email opt-in (Law 91/2025): saved as soon as it is changed, and can be
+  // turned off at any time.
+  const [marketingOptIn, setMarketingOptIn] = useState(false);
+  const [marketingLoaded, setMarketingLoaded] = useState(false);
+  const [marketingSaving, setMarketingSaving] = useState(false);
+  const [marketingMsg, setMarketingMsg] = useState('');
 
   const postEmail = async (path, body) => {
     const r = await fetch(`${API_BASE}${path}`, {
@@ -77,6 +85,28 @@ const EditProfile = ({ onProfileUpdate }) => {
 
     fetchProfile();
   }, []);
+
+  useEffect(() => {
+    getMarketingConsent(localStorage.getItem('token'))
+      .then((d) => { setMarketingOptIn(!!d.opt_in); setMarketingLoaded(true); })
+      .catch(() => setMarketingLoaded(false));
+  }, []);
+
+  const handleMarketingChange = async (value) => {
+    const previous = marketingOptIn;
+    setMarketingOptIn(value);
+    setMarketingSaving(true);
+    setMarketingMsg('');
+    try {
+      await setMarketingConsent(localStorage.getItem('token'), value);
+      setMarketingMsg(value ? 'Saved. You will receive news and offers by email.' : 'Saved. You will no longer receive promotional emails.');
+    } catch (e) {
+      setMarketingOptIn(previous);
+      setMarketingMsg(e.message);
+    } finally {
+      setMarketingSaving(false);
+    }
+  };
 
   // Clear success message after 3 seconds
   useEffect(() => {
@@ -277,6 +307,16 @@ const EditProfile = ({ onProfileUpdate }) => {
               </div>
             ) : null}
           </div>
+
+          {/* Promotional email preference (optional; service emails are always sent) */}
+          {marketingLoaded && (
+            <div className={`rounded-lg border border-gray-200 p-3 ${marketingSaving ? 'opacity-60 pointer-events-none' : ''}`}>
+              <MarketingConsentCheckbox id="profile-marketing-consent" checked={marketingOptIn} onChange={handleMarketingChange} />
+              <p className="text-xs text-gray-500 mt-1.5 ml-7">
+                {marketingMsg || 'You can turn this off at any time. Account and payment emails are always sent.'}
+              </p>
+            </div>
+          )}
 
           <button
             type="submit"
