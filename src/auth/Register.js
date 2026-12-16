@@ -463,10 +463,10 @@ const Register = () => {
 
   return (
     <div className="min-h-screen bg-teal-50/50 flex items-center justify-center p-4">
-      <div className="w-full max-w-4xl bg-white rounded-xl shadow-lg overflow-hidden">
+      <div className="w-full max-w-5xl bg-white rounded-xl shadow-lg overflow-hidden">
         <div className="flex flex-col md:flex-row">
           {/* Left side with animation */}
-          <div className="bg-gradient-to-br from-white via-lime-50 to-lime-100 md:w-1/2 flex items-center justify-center relative p-0">
+          <div className="hidden md:flex bg-gradient-to-br from-white via-lime-50 to-lime-100 md:w-5/12 items-center justify-center relative p-0">
             <div className="w-full h-full">
               <Lottie
                 animationData={animationData}
@@ -479,10 +479,10 @@ const Register = () => {
           </div>
 
           {/* Right side with registration form */}
-          <div className="md:w-1/2 p-8">
+          <div className="md:w-7/12 px-5 py-6 sm:px-8 sm:py-6">
             <div className="space-y-6">
               <div>
-                <h1 className="text-2xl font-bold text-lime-500 mb-6 text-center">Create Account</h1>
+                <h1 className="text-2xl font-bold text-lime-500 mb-4 text-center">Create Account</h1>
 
                 {errors.general && (
                   <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-4">
@@ -490,16 +490,16 @@ const Register = () => {
                   </div>
                 )}
 
-                <form className="space-y-4" onSubmit={handleSubmit}>
+                <form className="space-y-3" onSubmit={handleSubmit}>
                   {/* Username field */}
                   <div className="space-y-1">
-                    <label className="block text-gray-500 font-bold mb-1">Username</label>
+                    <label className="block text-sm text-gray-500 font-bold mb-1">Username</label>
                     <input
                       type="text"
                       name="username"
                       value={formData.username}
                       onChange={handleChange}
-                      className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-lime-500 focus:border-lime-500 outline-none transition-all ${errors.username ? 'border-red-500' : 'border-gray-300'
+                      className={`w-full px-4 py-2.5 border rounded-lg focus:ring-2 focus:ring-lime-500 focus:border-lime-500 outline-none transition-all ${errors.username ? 'border-red-500' : 'border-gray-300'
                         }`}
                     />
                     {errors.username && (
@@ -509,7 +509,7 @@ const Register = () => {
 
                   {/* Email field */}
                   <div className="space-y-1">
-                    <label className="block text-gray-500 font-bold mb-1">Email</label>
+                    <label className="block text-sm text-gray-500 font-bold mb-1">Email</label>
                     <div className="relative">
                       <input
                         type="email"
@@ -517,18 +517,18 @@ const Register = () => {
                         value={formData.email}
                         onChange={handleChange}
                         onBlur={verifyEmail}
-                        className={`w-full px-4 py-3 pr-10 border rounded-lg focus:ring-2 focus:ring-lime-500 focus:border-lime-500 outline-none transition-all ${errors.email ? 'border-red-500' : isEmailValid ? 'border-green-500' : 'border-gray-300'
+                        className={`w-full px-4 py-2.5 pr-10 border rounded-lg focus:ring-2 focus:ring-lime-500 focus:border-lime-500 outline-none transition-all ${errors.email ? 'border-red-500' : isEmailValid ? 'border-green-500' : 'border-gray-300'
                           }`}
                       />
                       {isVerifyingEmail ? (
-                        <div className="absolute right-3 top-3">
+                        <div className="absolute right-3 top-2.5">
                           <svg className="animate-spin h-5 w-5 text-lime-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                           </svg>
                         </div>
                       ) : isEmailValid ? (
-                        <div className="absolute right-3 top-3">
+                        <div className="absolute right-3 top-2.5">
                           <svg className="h-5 w-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
                           </svg>
@@ -538,15 +538,14 @@ const Register = () => {
                     {errors.email && (
                       <p className="text-red-500 text-sm mt-1">{errors.email}</p>
                     )}
-                    {isEmailValid && (
-                      <p className="text-green-500 text-sm mt-1">Valid email</p>
-                    )}
                   </div>
 
+                  {/* Password + confirm: side by side on wide screens to keep the form short */}
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 items-start">
                   {/* Password field with strength meter */}
                   <div className="space-y-1">
-                    <div className="flex justify-between items-center mb-1">
-                      <label className="block text-gray-500 font-bold">Password</label>
+                    <div className="flex justify-between items-center">
+                      <label className="block text-sm text-gray-500 font-bold">Password</label>
                       <button
                         type="button"
                         onClick={() => setShowPasswordGenerator(!showPasswordGenerator)}
@@ -557,7 +556,7 @@ const Register = () => {
                     </div>
 
                     {showPasswordGenerator && (
-                      <div className="bg-lime-50 p-3 rounded-lg mb-3">
+                      <div className="bg-lime-50 p-2.5 rounded-lg mb-2">
                         <p className="text-sm text-gray-600 mb-2">Create a strong password with different characters for safety.</p>
                         <button
                           type="button"
@@ -575,14 +574,14 @@ const Register = () => {
                         name="password"
                         value={formData.password}
                         onChange={handleChange}
-                        className={`w-full px-4 py-3 pr-12 border rounded-lg focus:ring-2 focus:ring-lime-500 focus:border-lime-500 outline-none transition-all ${errors.password ? 'border-red-500' : 'border-gray-300'
+                        className={`w-full px-4 py-2.5 pr-12 border rounded-lg focus:ring-2 focus:ring-lime-500 focus:border-lime-500 outline-none transition-all ${errors.password ? 'border-red-500' : 'border-gray-300'
                           }`}
                       />
 
                       <button
                         type="button"
                         onClick={() => setPasswordVisible(!passwordVisible)}
-                        className="absolute right-3 top-3 text-gray-500 hover:text-gray-700 focus:outline-none"
+                        className="absolute right-3 top-2.5 text-gray-500 hover:text-gray-700 focus:outline-none"
                       >
                         {passwordVisible ? (
                           <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -596,27 +595,59 @@ const Register = () => {
                         )}
                       </button>
 
-                      {formData.password && (
-                        <div className="absolute right-12 top-3">
-                          <div className="flex items-center space-x-2">
-                            <div className="h-2 w-20 bg-gray-200 rounded-full overflow-hidden">
-                              <div
-                                className={`h-full ${getStrengthColor()}`}
-                                style={{ width: `${passwordStrength}%` }}
-                              ></div>
-                            </div>
-                            <span className="text-xs font-medium text-gray-600 w-16 text-right">{getStrengthLabel()}</span>
-                          </div>
-                        </div>
-                      )}
                     </div>
 
+                    {formData.password && (
+                      <div className="flex items-center gap-2 pt-1">
+                        <div className="h-1.5 flex-1 bg-gray-200 rounded-full overflow-hidden">
+                          <div className={`h-full ${getStrengthColor()}`} style={{ width: `${passwordStrength}%` }}></div>
+                        </div>
+                        <span className="text-xs font-medium text-gray-600 shrink-0">{getStrengthLabel()}</span>
+                      </div>
+                    )}
                     {errors.password && (
                       <p className="text-red-500 text-sm mt-1">{errors.password}</p>
                     )}
 
+                  </div>
+
+                  {/* Confirm Password field */}
+                  <div className="space-y-1">
+                    <label className="block text-sm text-gray-500 font-bold mb-1">Confirm password</label>
+                    <div className="relative">
+                      <input
+                        type={confirmPasswordVisible ? "text" : "password"}
+                        name="confirmPassword"
+                        value={formData.confirmPassword}
+                        onChange={handleChange}
+                        className={`w-full px-4 py-2.5 pr-12 border rounded-lg focus:ring-2 focus:ring-lime-500 focus:border-lime-500 outline-none transition-all ${errors.confirmPassword ? 'border-red-500' : 'border-gray-300'
+                          }`}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setConfirmPasswordVisible(!confirmPasswordVisible)}
+                        className="absolute right-3 top-2.5 text-gray-500 hover:text-gray-700 focus:outline-none"
+                      >
+                        {confirmPasswordVisible ? (
+                          <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                          </svg>
+                        ) : (
+                          <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                          </svg>
+                        )}
+                      </button>
+                    </div>
+                    {errors.confirmPassword && (
+                      <p className="text-red-500 text-sm mt-1">{errors.confirmPassword}</p>
+                    )}
+                  </div>
+                  </div>
+
                     {formData.password && (
-                      <ul className="mt-2 text-xs text-gray-500 space-y-1">
+                      <ul className="-mt-1 text-xs text-gray-500 grid grid-cols-2 gap-x-3 gap-y-1">
                         <li className={`flex items-center ${formData.password.length >= 6 ? 'text-green-600' : ''}`}>
                           <span className={`inline-block w-2 h-2 rounded-full mr-2 ${formData.password.length >= 6 ? 'bg-green-600' : 'bg-gray-400'}`}></span>
                           Minimum 6 characters
@@ -635,65 +666,30 @@ const Register = () => {
                         </li>
                       </ul>
                     )}
-                  </div>
 
-                  {/* Confirm Password field */}
-                  <div className="space-y-1">
-                    <label className="block text-gray-500 font-bold mb-1">Confirm password</label>
-                    <div className="relative">
-                      <input
-                        type={confirmPasswordVisible ? "text" : "password"}
-                        name="confirmPassword"
-                        value={formData.confirmPassword}
-                        onChange={handleChange}
-                        className={`w-full px-4 py-3 pr-12 border rounded-lg focus:ring-2 focus:ring-lime-500 focus:border-lime-500 outline-none transition-all ${errors.confirmPassword ? 'border-red-500' : 'border-gray-300'
-                          }`}
-                      />
-                      <button
-                        type="button"
-                        onClick={() => setConfirmPasswordVisible(!confirmPasswordVisible)}
-                        className="absolute right-3 top-3 text-gray-500 hover:text-gray-700 focus:outline-none"
-                      >
-                        {confirmPasswordVisible ? (
-                          <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
-                          </svg>
-                        ) : (
-                          <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                          </svg>
-                        )}
-                      </button>
-                    </div>
-                    {errors.confirmPassword && (
-                      <p className="text-red-500 text-sm mt-1">{errors.confirmPassword}</p>
-                    )}
-                  </div>
-
-                  {/* Privacy consent (required, not pre-ticked) */}
-                  <ConsentCheckbox
-                    checked={consentChecked}
-                    onChange={(v) => { setConsentChecked(v); if (v) setConsentError(''); }}
-                    error={consentError}
-                  />
-                  {/* Promotional email (optional, not pre-ticked) */}
-                  <div className="mt-3">
-                    <MarketingConsentCheckbox checked={marketingOptIn} onChange={setMarketingOptIn} />
+                  {/* Privacy consent (required) + promotional email (optional); neither pre-ticked */}
+                  <div className="space-y-2 pt-1">
+                    <ConsentCheckbox
+                      compact
+                      checked={consentChecked}
+                      onChange={(v) => { setConsentChecked(v); if (v) setConsentError(''); }}
+                      error={consentError}
+                    />
+                    <MarketingConsentCheckbox compact checked={marketingOptIn} onChange={setMarketingOptIn} />
                   </div>
 
                   {/* Submit button */}
                   <button
                     type="submit"
                     disabled={isLoading}
-                    className={`w-full py-3 px-4 mt-4 bg-lime-500 text-white rounded-lg hover:bg-lime-600 transition-colors font-medium ${isLoading ? 'opacity-70 cursor-not-allowed' : ''
+                    className={`w-full py-2.5 px-4 mt-1 bg-lime-500 text-white rounded-lg hover:bg-lime-600 transition-colors font-medium ${isLoading ? 'opacity-70 cursor-not-allowed' : ''
                       }`}
                   >
                     {isLoading ? 'Creating account......' : 'Register'}
                   </button>
 
                   {/* Add Google login button */}
-                  <div className="mt-6 relative">
+                  <div className="mt-3 relative">
                     <div className="absolute inset-0 flex items-center">
                       <div className="w-full border-t border-gray-300"></div>
                     </div>
@@ -705,7 +701,7 @@ const Register = () => {
                   <button
                     type="button"
                     onClick={handleGoogleLogin}
-                    className="w-full mt-6 py-3 px-4 border border-gray-300 rounded-lg flex items-center justify-center text-gray-700 hover:bg-gray-50 transition-colors"
+                    className="w-full mt-3 py-2.5 px-4 border border-gray-300 rounded-lg flex items-center justify-center text-gray-700 hover:bg-gray-50 transition-colors"
                   >
                     <svg className="h-5 w-5 mr-2" viewBox="0 0 24 24" width="24" height="24">
                       <g transform="matrix(1, 0, 0, 1, 27.009001, -39.238998)">
@@ -718,8 +714,8 @@ const Register = () => {
                     Register with Google
                   </button>
 
-                  <p className="mt-6 text-center text-sm text-gray-600">
-                    Already have an account?? <Link to="/login" className="text-lime-500 hover:text-lime-600 font-medium">Login</Link>
+                  <p className="mt-3 text-center text-sm text-gray-600">
+                    Already have an account? <Link to="/login" className="text-lime-500 hover:text-lime-600 font-medium">Login</Link>
                   </p>
                 </form>
                 <GoogleConsentModal
