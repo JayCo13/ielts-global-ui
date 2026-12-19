@@ -270,11 +270,13 @@ const MyVIPPackage = () => {
         ? new Date(Math.max(...filteredSubscriptions.map(s => new Date(s.end_date))))
         : null;
 
-    // Latest end date per skill. 'all_skills' is the Listening + Reading bundle
-    // (backend app/utils/vip_access.py ALL_SKILLS_COVERS).
+    // Latest end date per skill. 'all_skills' is the Listening + Reading bundle,
+    // 'full_skills' (VIP All) covers all four (backend app/utils/vip_access.py).
     const skillEnds = {};
     activeDetails.forEach(sub => {
-        const covers = sub.package_type === 'all_skills' ? ['listening', 'reading'] : [sub.skill_type];
+        const covers = sub.package_type === 'full_skills'
+            ? ['listening', 'reading', 'writing', 'speaking']
+            : sub.package_type === 'all_skills' ? ['listening', 'reading'] : [sub.skill_type];
         covers.forEach(skill => {
             if (!skill) return;
             const end = new Date(sub.end_date);

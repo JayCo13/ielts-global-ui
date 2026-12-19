@@ -86,6 +86,7 @@ const ExamHistory = () => {
           console.log('VIP API Response From Exam History:', data);
           // VIP access for exam history - any active subscription grants access
           const hasVIPAccess = data.is_subscribed && (
+            data.package_type === 'full_skills' ||
             data.package_type === 'all_skills' ||
             data.package_type === 'single_skill'
           );

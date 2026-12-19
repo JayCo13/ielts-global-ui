@@ -28,6 +28,14 @@ const VIPPackages = () => {
         fetchData();
     }, []);
 
+    // Keep the active tab in sync with ?type= so the browser Back/Forward buttons
+    // switch tabs (before, the URL changed but the tab on screen stayed put).
+    const urlFilter = searchParams.get('type') || 'all';
+    useEffect(() => {
+        setActiveFilter(urlFilter);
+        setCurrentPage(1);
+    }, [urlFilter]);
+
     const fetchData = async () => {
         try {
             const response = await fetchWithTimeout(`${API_BASE}/customer/vip/packages/available`, {
@@ -139,6 +147,21 @@ const VIPPackages = () => {
     // Modern package card
     const PackageCard = ({ pkg, index }) => {
         const getPackageStyle = () => {
+            if (pkg.package_type === 'full_skills') {
+                return {
+                    gradient: 'from-[#0096b1] to-[#eb7e37]',
+                    cardBg: 'bg-gradient-to-br from-cyan-50 via-white to-orange-50',
+                    border: 'border-orange-200/60',
+                    icon: Crown,
+                    badge: 'bg-orange-100 text-orange-700 ring-orange-500/20',
+                    shadow: 'shadow-orange-500/30',
+                    hoverShadow: 'hover:shadow-orange-500/40',
+                    glowColor: 'bg-orange-300',
+                    priceColor: 'text-[#0096b1]',
+                    divider: 'border-orange-100',
+                    checkBg: 'bg-gradient-to-br from-[#0096b1] to-[#eb7e37]',
+                };
+            }
             if (pkg.package_type === 'all_skills') {
                 return {
                     gradient: 'from-emerald-500 to-teal-500',
@@ -298,24 +321,29 @@ const VIPPackages = () => {
     };
 
     // Filter packages based on type
+    // The VIP All bundle (full_skills) shows only on the "All" tab, first in the list.
+    const isFull = (pkg) => pkg.package_type === 'full_skills';
     const filteredPackages = activeFilter === 'all'
-        ? packages
+        ? packages.slice().sort((a, b) => isFull(b) - isFull(a))
         : packages.filter(pkg =>
             pkg.package_type === 'single_skill' && pkg.skill_type === activeFilter
         );
 
     // Calculate pagination
-    const indexOfLastPackage = currentPage * packagesPerPage;
+    const totalPages = Math.ceil(filteredPackages.length / packagesPerPage);
+    // Clamp: if the current page is past the end of this tab (tab switch, Back...),
+    // show the last valid page instead of an empty list.
+    const safePage = Math.min(currentPage, Math.max(totalPages, 1));
+    const indexOfLastPackage = safePage * packagesPerPage;
     const indexOfFirstPackage = indexOfLastPackage - packagesPerPage;
     const currentPackages = filteredPackages.slice(indexOfFirstPackage, indexOfLastPackage);
-    const totalPages = Math.ceil(filteredPackages.length / packagesPerPage);
 
     const Pagination = () => (
         <div className="flex justify-center mt-8 gap-2 items-center">
             <button
-                onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
-                disabled={currentPage === 1}
-                className={`px-4 py-2 rounded-lg border font-bold transition-all duration-300 ${currentPage === 1
+                onClick={() => setCurrentPage(Math.max(1, safePage - 1))}
+                disabled={safePage === 1}
+                className={`px-4 py-2 rounded-lg border font-bold transition-all duration-300 ${safePage === 1
                     ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
                     : 'bg-gray-50 text-gray-600 hover:bg-gray-100'
                     }`}
@@ -327,7 +355,7 @@ const VIPPackages = () => {
                 <button
                     key={number}
                     onClick={() => setCurrentPage(number)}
-                    className={`px-4 py-2 rounded-lg border font-bold transition-all duration-300 ${currentPage === number
+                    className={`px-4 py-2 rounded-lg border font-bold transition-all duration-300 ${safePage === number
                         ? 'bg-gradient-to-r from-[#34d399] to-[#10b981] text-white shadow-lg shadow-indigo-200'
                         : 'bg-gray-50 text-gray-600 hover:bg-gray-100'
                         }`}
@@ -337,9 +365,9 @@ const VIPPackages = () => {
             ))}
 
             <button
-                onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
-                disabled={currentPage === totalPages}
-                className={`px-4 py-2 rounded-lg border font-bold transition-all duration-300 ${currentPage === totalPages
+                onClick={() => setCurrentPage(Math.min(totalPages, safePage + 1))}
+                disabled={safePage === totalPages}
+                className={`px-4 py-2 rounded-lg border font-bold transition-all duration-300 ${safePage === totalPages
                     ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
                     : 'bg-gray-50 text-gray-600 hover:bg-gray-100'
                     }`}
