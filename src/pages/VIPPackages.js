@@ -321,10 +321,9 @@ const VIPPackages = () => {
     };
 
     // Filter packages based on type
-    // The VIP All bundle (full_skills) shows only on the "All" tab, first in the list.
-    const isFull = (pkg) => pkg.package_type === 'full_skills';
+    // The VIP All bundle (full_skills) shows only on the "All" tab, in the same creation order as the rest.
     const filteredPackages = activeFilter === 'all'
-        ? packages.slice().sort((a, b) => isFull(b) - isFull(a))
+        ? packages
         : packages.filter(pkg =>
             pkg.package_type === 'single_skill' && pkg.skill_type === activeFilter
         );
