@@ -18,7 +18,6 @@ const Permission = () => (
   >
     <dl>
       <Row label="Operator">{BUSINESS.nameEn}<span className="block text-sm text-gray-500">{BUSINESS.nameVi}</span></Row>
-      <Row label="Owner">LE TIET AN</Row>
       <Row label="Tax ID">
         <span className="block text-sm text-gray-500">Tax Identification Number:</span>
         072091003266

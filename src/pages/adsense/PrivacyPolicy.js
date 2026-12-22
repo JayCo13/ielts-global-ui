@@ -288,7 +288,6 @@ const PolicyEN = () => (
     <Section title="8. Data controller and complaints">
       <Bullets items={[
         <><strong>Data controller:</strong> {BUSINESS.nameEn} ({BUSINESS.nameVi})</>,
-        <><strong>Business owner:</strong> {BUSINESS.ownerEn}</>,
         <><strong>Tax ID / Business registration No.:</strong> {BUSINESS.taxId}</>,
         <><strong>Address:</strong> {BUSINESS.addressEn}</>,
         <><strong>Email for requests and complaints:</strong> <EmailLink /></>,
@@ -580,7 +579,6 @@ const PolicyVI = () => (
     <Section title="8. Thông tin đơn vị kiểm soát dữ liệu và giải quyết khiếu nại">
       <Bullets items={[
         <><strong>Đơn vị sở hữu và kiểm soát dữ liệu:</strong> {BUSINESS.nameVi}</>,
-        <><strong>Chủ hộ kinh doanh:</strong> {BUSINESS.ownerVi}</>,
         <><strong>Mã số thuế / Số đăng ký kinh doanh:</strong> {BUSINESS.taxId}</>,
         <><strong>Địa chỉ:</strong> {BUSINESS.addressVi}</>,
         <><strong>Email tiếp nhận yêu cầu và khiếu nại:</strong> <EmailLink /></>,
