@@ -632,7 +632,7 @@ const SpeakingForecast = () => {
                             </button>
                         </header>
                         <div className="p-5">
-                            <ComposeSample questionId={composeQ.question_id} seedText="" locked={false}
+                            <ComposeSample questionId={composeQ.question_id} part={composeQ.part} seedText="" locked={false}
                                 savedText={savedMap[composeQ.question_id] ?? composeQ.saved_sample}
                                 onSaved={(t) => setSavedMap((m) => ({ ...m, [composeQ.question_id]: t }))} />
                         </div>

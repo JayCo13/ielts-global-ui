@@ -983,6 +983,7 @@ const SpeakingQuestionDetail = () => {
                                                 onToggle={() => setOpenDrawer(openDrawer === 'compose' ? null : 'compose')}>
                                             <ComposeSample
                                                 questionId={questionId}
+                                                part={data.part}
                                                 seedText={(data.sample && data.sample.text) || ''}
                                                 savedText={(data.sample && data.sample.from_ai && data.sample.text) || ''}
                                                 locked={data.compose_locked}

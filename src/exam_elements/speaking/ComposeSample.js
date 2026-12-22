@@ -6,9 +6,10 @@
 // khác hoặc lỡ tải lại trang thì chữ vẫn còn. Chỉ khi bấm "Lưu làm bài mẫu" nó mới lên máy
 // chủ — đó cũng là bản được dùng khi luyện nói.
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Check, ChevronDown, FileText, Loader2, Lock, PenLine, Save, Sparkles, SpellCheck, Undo2 } from 'lucide-react';
+import { BookOpen, Check, ChevronDown, FileText, Loader2, Lock, PenLine, Save, Sparkles, SpellCheck, Undo2 } from 'lucide-react';
 
-import { composeFix, composeImprove, chooseAiSample } from './speakingApi';
+import { composeFix, composeImprove, chooseAiSample, fetchHelp } from './speakingApi';
+import Outline from './Outline';
 
 const BANDS = ['5.0-5.5', '6.0-6.5', '7.0-7.5', '8.0-9.0'];
 const draftKey = (questionId) => `speaking-compose-${questionId}`;
@@ -17,7 +18,7 @@ const loadDraft = (questionId) => {
     try { return localStorage.getItem(draftKey(questionId)) || ''; } catch (e) { return ''; }
 };
 
-export default function ComposeSample({ questionId, seedText, savedText, locked, onSaved }) {
+export default function ComposeSample({ questionId, part, seedText, savedText, locked, onSaved }) {
     const boxRef = useRef(null);
     const [text, setText] = useState('');
     // Vùng bôi đen, tính bằng chỉ số ký tự. Đọc lúc bấm nút thì đã muộn: bấm vào nút là ô
@@ -32,6 +33,12 @@ export default function ComposeSample({ questionId, seedText, savedText, locked,
     // A question with a saved draft gets a "Saved draft" button to look at it again.
     const [savedCopy, setSavedCopy] = useState('');
     const [showSaved, setShowSaved] = useState(false);
+    // Feedback 22/12 (ported from VN): an "Outline" button inside the compose box — the
+    // outline the admin prepared (/help endpoint, no AI call). Loaded on first click only.
+    // Labels reuse strings that already have translations in public/locales.
+    const [showOutline, setShowOutline] = useState(false);
+    const [outline, setOutline] = useState(undefined);   // undefined = not loaded, null = none
+    const [outlineBusy, setOutlineBusy] = useState(false);
 
     useEffect(() => {
         setText(loadDraft(questionId) || seedText || '');
@@ -43,6 +50,25 @@ export default function ComposeSample({ questionId, seedText, savedText, locked,
         setSavedCopy((savedText || '').trim());
         setShowSaved(false);
     }, [questionId, savedText]);
+
+    useEffect(() => {
+        setShowOutline(false); setOutline(undefined);
+    }, [questionId]);
+
+    const toggleOutline = async () => {
+        const next = !showOutline;
+        setShowOutline(next);
+        if (!next || outline !== undefined || outlineBusy) return;
+        setOutlineBusy(true);
+        try {
+            const h = await fetchHelp(questionId);
+            setOutline(h?.outline || null);
+        } catch (e) {
+            setOutline(null);
+        } finally {
+            setOutlineBusy(false);
+        }
+    };
 
     useEffect(() => {
         if (!questionId) return;
@@ -173,6 +199,14 @@ export default function ComposeSample({ questionId, seedText, savedText, locked,
                         <ChevronDown size={14} className={`transition-transform ${showSaved ? 'rotate-180' : ''}`} />
                     </button>
                 )}
+                <button type="button" onClick={toggleOutline}
+                        className={`px-4 py-2 rounded-lg border-2 text-sm font-semibold inline-flex items-center gap-2 ${
+                            showOutline ? 'border-[#0096b1] bg-[#0096b1]/10 text-[#0096b1]'
+                                        : 'border-[#0096b1]/50 text-[#0096b1] hover:bg-[#0096b1]/10'}`}>
+                    {outlineBusy ? <Loader2 className="animate-spin" size={14} /> : <BookOpen size={14} />}
+                    Outline
+                    <ChevronDown size={14} className={`transition-transform ${showOutline ? 'rotate-180' : ''}`} />
+                </button>
                 {undoText != null && (
                     <button type="button" onClick={() => { setText(undoText); setUndoText(null); setResult(null); setSaved(false); }}
                             disabled={disabled}
@@ -182,6 +216,17 @@ export default function ComposeSample({ questionId, seedText, savedText, locked,
                     </button>
                 )}
             </div>
+
+            {showOutline && (
+                <div className="mt-4 rounded-xl border-2 border-[#0096b1]/25 bg-[#0096b1]/5 p-3">
+                    <p className="text-[11px] font-semibold text-[#0096b1] uppercase tracking-wide mb-2">
+                        Outline
+                    </p>
+                    {outline === undefined
+                        ? <p className="text-sm text-gray-500 inline-flex items-center gap-2"><Loader2 className="animate-spin" size={14} /> Loading…</p>
+                        : <Outline part={part} data={outline} />}
+                </div>
+            )}
 
             {savedCopy && showSaved && (
                 <div className="mt-4 rounded-xl border-2 border-[#eb7e37]/30 bg-[#eb7e37]/5 p-3">
